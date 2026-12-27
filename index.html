@@ -27,15 +27,15 @@
   cardboard-dark ticket panels (#141C3D), warm gold accents (#F7C948), and festive coral (#FF5A5F).
 */
 :root {
-  --bg: #0B1026;
-  --surface: #141C3D;
-  --surface-2: #1C2652;
-  --border: rgba(247, 201, 72, 0.24);
-  --text: #F8FAFC;
-  --muted: #A5B4D4;
-  --gold: #F7C948;
+  --bg: #FFF5E8;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-2: #FFF0DB;
+  --border: rgba(224, 122, 47, 0.28);
+  --text: #3A1F14;
+  --muted: #845A4A;
+  --gold: #F59E0B;
   --coral: #FF5A5F;
-  --mint: #38D9A9;
+  --mint: #10B981;
   --radius: 18px;
 }
 
@@ -45,7 +45,7 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: radial-gradient(circle at 20% 10%, #1B2559 0%, #0B1026 55%, #070B1A 100%);
+  background: linear-gradient(155deg, #FFF7EA 0%, #FFE4CA 52%, #FFD6CC 100%);
   color: var(--text);
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
@@ -64,7 +64,7 @@ body { padding: 14px 14px calc(28px + env(safe-area-inset-bottom)); }
 }
 
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand-title { font-family: 'Jua', sans-serif; font-size: 1.35rem; color: var(--gold); letter-spacing: -0.02em; }
+.brand-title { font-family: 'Jua', sans-serif; font-size: 1.35rem; color: #C2410C; letter-spacing: -0.02em; }
 
 .mode-tabs {
   display: flex;
@@ -104,7 +104,7 @@ body { padding: 14px 14px calc(28px + env(safe-area-inset-bottom)); }
 .panel-title {
   font-family: 'Jua', sans-serif;
   font-size: 1.1rem;
-  color: var(--gold);
+  color: #C2410C;
   margin: 0 0 12px 0;
   display: flex;
   align-items: center;
@@ -120,7 +120,7 @@ input[type="text"], textarea {
   width: 100%;
   min-height: 44px;
   background: var(--surface-2);
-  border: 1px solid rgba(255,255,255,0.14);
+  border: 1px solid rgba(194, 65, 12, 0.22);
   border-radius: 12px;
   padding: 10px 12px;
   color: var(--text);
@@ -128,7 +128,7 @@ input[type="text"], textarea {
   font-size: 0.95rem;
   outline: none;
 }
-input[type="text"]:focus, textarea:focus { border-color: var(--gold); }
+input[type="text"]:focus, textarea:focus { border-color: var(--coral); }
 textarea { min-height: 108px; resize: vertical; line-height: 1.5; }
 
 .chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
@@ -138,7 +138,7 @@ textarea { min-height: 108px; resize: vertical; line-height: 1.5; }
   padding: 10px;
   border-radius: 12px;
   background: var(--surface-2);
-  border: 1.5px solid rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(194, 65, 12, 0.16);
   color: var(--text);
   font-family: 'Pretendard', sans-serif;
   font-size: 0.88rem;
@@ -150,8 +150,8 @@ textarea { min-height: 108px; resize: vertical; line-height: 1.5; }
   gap: 3px;
 }
 .pick-btn .sub { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
-.pick-btn.active { border-color: var(--gold); background: rgba(247, 201, 72, 0.14); }
-.pick-btn.cleared { border-color: var(--mint); background: rgba(56, 217, 169, 0.14); }
+.pick-btn.active { border-color: var(--coral); background: rgba(255, 90, 95, 0.13); }
+.pick-btn.cleared { border-color: var(--mint); background: rgba(16, 185, 129, 0.14); }
 
 .game-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -171,30 +171,68 @@ textarea { min-height: 108px; resize: vertical; line-height: 1.5; }
   text-decoration: none;
 }
 .btn:active { transform: scale(0.97); }
-.btn-gold { background: var(--gold); color: #1A1400; flex: 1; }
+.btn-gold { background: #F59E0B; color: #FFFFFF; flex: 1; }
 .btn-coral { background: var(--coral); color: #FFFFFF; flex: 1; }
-.btn-mint { background: var(--mint); color: #042F24; flex: 1; }
-.btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid rgba(255,255,255,0.16); }
+.btn-mint { background: var(--mint); color: #FFFFFF; flex: 1; }
+.btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid rgba(194, 65, 12, 0.22); }
 .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 0.82rem; border-radius: 10px; }
 
 .card-preview {
-  border-radius: 20px;
-  padding: 22px 18px;
+  border-radius: 22px;
+  padding: 20px 18px 16px;
   position: relative;
   overflow: hidden;
-  min-height: 280px;
+  min-height: 330px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 2px solid rgba(247, 201, 72, 0.45);
-  box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  border: 2px solid rgba(255, 224, 130, 0.75);
+  box-shadow: 0 14px 34px rgba(194, 65, 12, 0.22);
 }
 
-.theme-arcade { background: linear-gradient(145deg, #16214D 0%, #0D1330 100%); color: #F8FAFC; }
-.theme-sunrise { background: linear-gradient(155deg, #FF7B54 0%, #FFB26B 48%, #2B2D42 100%); color: #FFFDF9; }
-.theme-traditional { background: linear-gradient(155deg, #7A1424 0%, #4A0B16 100%); color: #FFF7E6; border-color: #F7C948; }
-.theme-mz { background: linear-gradient(145deg, #240046 0%, #5A189A 55%, #FF4D6D 100%); color: #FFFFFF; }
-.theme-elder { background: linear-gradient(160deg, #FBF6EA 0%, #F2E5C6 100%); color: #2A1E0F; border-color: #B8860B; }
+.theme-arcade { background: linear-gradient(145deg, #FF6B5B 0%, #FF9E44 100%); color: #FFFDF9; }
+.theme-sunrise { background: linear-gradient(155deg, #FF8C42 0%, #FF5E62 100%); color: #FFFDF9; }
+.theme-traditional { background: linear-gradient(155deg, #9E192E 0%, #630D1B 100%); color: #FFF7E6; border-color: #F7C948; }
+.theme-mz { background: linear-gradient(145deg, #FF4D79 0%, #FF8E53 100%); color: #FFFFFF; }
+.theme-elder { background: linear-gradient(160deg, #FFF9EC 0%, #FCE5B8 100%); color: #3A2209; border-color: #D97706; }
+
+.sheep-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.theme-elder .sheep-hero {
+  background: rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.25);
+}
+.sheep-hero-text { display: flex; flex-direction: column; gap: 2px; }
+.sheep-year { font-family: 'Jua', sans-serif; font-size: 1.55rem; line-height: 1.05; letter-spacing: 0.02em; }
+.sheep-hny { font-family: 'Jua', sans-serif; font-size: 0.86rem; opacity: 0.95; letter-spacing: 0.06em; }
+.card-footer-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.32);
+}
+.theme-elder .card-footer-row { border-top-color: rgba(180, 83, 9, 0.25); }
+.card-maker { font-family: 'Jua', sans-serif; font-size: 0.8rem; opacity: 0.88; }
+.site-footer {
+  text-align: center;
+  margin-top: 22px;
+  padding: 8px 0;
+  font-family: 'Jua', sans-serif;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
 
 .card-badge {
   display: inline-block;
@@ -454,11 +492,11 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
       <div class="field">
         <label>카드 분위기</label>
         <div class="chip-grid" id="themeList">
-          <button type="button" class="pick-btn" data-theme="arcade">🎆 밤하늘 불꽃<span class="sub">아케이드 감성</span></button>
-          <button type="button" class="pick-btn" data-theme="sunrise">🌅 새해 해돋이<span class="sub">따뜻한 아침</span></button>
+          <button type="button" class="pick-btn" data-theme="arcade">🐑 복덩이 양<span class="sub">화사한 코랄 골드</span></button>
+          <button type="button" class="pick-btn" data-theme="sunrise">🌅 새해 해돋이<span class="sub">따뜻한 아침 햇살</span></button>
           <button type="button" class="pick-btn" data-theme="traditional">🧧 전통 복주머니<span class="sub">금박 연하장</span></button>
-          <button type="button" class="pick-btn" data-theme="mz">⚡ MZ 파티<span class="sub">톡톡 튀는 네온</span></button>
-          <button type="button" class="pick-btn" data-theme="elder">🍵 어르신 연하장<span class="sub">크고 편안한 글씨</span></button>
+          <button type="button" class="pick-btn" data-theme="mz">🎉 신년 파티<span class="sub">활기찬 핑크 오렌지</span></button>
+          <button type="button" class="pick-btn" data-theme="elder">🍵 어르신 연하장<span class="sub">포근한 한지 크림</span></button>
         </div>
       </div>
 
@@ -500,15 +538,47 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
       <h2 class="panel-title">2. 카드 미리보기 &amp; 보내기</h2>
       <div class="card-preview theme-arcade" id="previewCard">
         <div>
-          <span class="card-badge" id="prevBadge">🎆 2027 HAPPY NEW YEAR</span>
+          <div class="sheep-hero">
+            <div class="sheep-hero-text">
+              <span class="card-badge" id="prevBadge" style="margin-bottom:4px;">🐑 2027 양의 해</span>
+              <div class="sheep-year">2027</div>
+              <div class="sheep-hny">HAPPY NEW YEAR ✨</div>
+            </div>
+            <svg width="78" height="74" viewBox="0 0 90 84" aria-hidden="true">
+              <circle cx="16" cy="14" r="2.5" fill="#FFF3B0"/>
+              <circle cx="76" cy="16" r="3" fill="#FFF3B0"/>
+              <path d="M24 26 Q18 14 29 17" fill="none" stroke="#FCD34D" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M66 26 Q72 14 61 17" fill="none" stroke="#FCD34D" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="31" cy="30" r="14" fill="#FFFDF7"/>
+              <circle cx="45" cy="24" r="15" fill="#FFFDF7"/>
+              <circle cx="59" cy="30" r="14" fill="#FFFDF7"/>
+              <circle cx="24" cy="45" r="14" fill="#FFFDF7"/>
+              <circle cx="66" cy="45" r="14" fill="#FFFDF7"/>
+              <circle cx="34" cy="58" r="14" fill="#FFFDF7"/>
+              <circle cx="56" cy="58" r="14" fill="#FFFDF7"/>
+              <circle cx="45" cy="45" r="18" fill="#FFFDF7"/>
+              <ellipse cx="45" cy="46" rx="14" ry="12" fill="#FFE8D6"/>
+              <circle cx="39" cy="44" r="2.2" fill="#3A1F14"/>
+              <circle cx="51" cy="44" r="2.2" fill="#3A1F14"/>
+              <circle cx="35" cy="48" r="2.8" fill="#FF8FA3" opacity="0.7"/>
+              <circle cx="55" cy="48" r="2.8" fill="#FF8FA3" opacity="0.7"/>
+              <path d="M42 49 Q45 52 48 49" fill="none" stroke="#3A1F14" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M38 61 L45 66 L52 61" fill="#FF5A5F"/>
+              <circle cx="45" cy="64" r="2.5" fill="#FCD34D"/>
+            </svg>
+          </div>
           <div class="card-to" id="prevTo">To. 소중한 당신에게</div>
           <div class="card-body" id="prevMsg"></div>
         </div>
-        <div class="card-from" id="prevFrom">From. 민혜</div>
+        <div class="card-footer-row">
+          <div class="card-maker">만든이 개토맘</div>
+          <div class="card-from" id="prevFrom" style="margin-top:0;">From. 민혜</div>
+        </div>
       </div>
 
       <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
-        <button type="button" class="btn btn-mint" id="btnCopyLink">🔗 카톡 공유 링크 복사</button>
+        <button type="button" class="btn btn-mint" id="btnCopyLink">🔗 카톡 공유 링크 만들기 · 복사</button>
+        <div id="shareUrlBox" class="hidden" style="background:rgba(0,0,0,0.35);border:1px solid var(--mint);border-radius:10px;padding:10px;font-size:0.78rem;color:#fff;word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text;"></div>
         <div style="font-size:0.78rem;color:var(--muted);text-align:center;line-height:1.45;">복사한 링크를 카톡 대화방에 붙여넣어 보내세요.<br>받는 사람은 게임 3개를 통과하면 카드를 열 수 있어요.</div>
         <button type="button" class="btn btn-gold" id="btnTestPlay">🎮 6가지 게임 로비 열어보기</button>
         <div class="btn-row">
@@ -585,11 +655,42 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
       </div>
       <div class="card-preview theme-arcade" id="finalCard">
         <div>
-          <span class="card-badge" id="finalBadge">🎆 2027 HAPPY NEW YEAR</span>
+          <div class="sheep-hero">
+            <div class="sheep-hero-text">
+              <span class="card-badge" id="finalBadge" style="margin-bottom:4px;">🐑 2027 양의 해</span>
+              <div class="sheep-year">2027</div>
+              <div class="sheep-hny">HAPPY NEW YEAR ✨</div>
+            </div>
+            <svg width="78" height="74" viewBox="0 0 90 84" aria-hidden="true">
+              <circle cx="16" cy="14" r="2.5" fill="#FFF3B0"/>
+              <circle cx="76" cy="16" r="3" fill="#FFF3B0"/>
+              <path d="M24 26 Q18 14 29 17" fill="none" stroke="#FCD34D" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M66 26 Q72 14 61 17" fill="none" stroke="#FCD34D" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="31" cy="30" r="14" fill="#FFFDF7"/>
+              <circle cx="45" cy="24" r="15" fill="#FFFDF7"/>
+              <circle cx="59" cy="30" r="14" fill="#FFFDF7"/>
+              <circle cx="24" cy="45" r="14" fill="#FFFDF7"/>
+              <circle cx="66" cy="45" r="14" fill="#FFFDF7"/>
+              <circle cx="34" cy="58" r="14" fill="#FFFDF7"/>
+              <circle cx="56" cy="58" r="14" fill="#FFFDF7"/>
+              <circle cx="45" cy="45" r="18" fill="#FFFDF7"/>
+              <ellipse cx="45" cy="46" rx="14" ry="12" fill="#FFE8D6"/>
+              <circle cx="39" cy="44" r="2.2" fill="#3A1F14"/>
+              <circle cx="51" cy="44" r="2.2" fill="#3A1F14"/>
+              <circle cx="35" cy="48" r="2.8" fill="#FF8FA3" opacity="0.7"/>
+              <circle cx="55" cy="48" r="2.8" fill="#FF8FA3" opacity="0.7"/>
+              <path d="M42 49 Q45 52 48 49" fill="none" stroke="#3A1F14" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M38 61 L45 66 L52 61" fill="#FF5A5F"/>
+              <circle cx="45" cy="64" r="2.5" fill="#FCD34D"/>
+            </svg>
+          </div>
           <div class="card-to" id="finalTo"></div>
           <div class="card-body" id="finalMsg"></div>
         </div>
-        <div class="card-from" id="finalFrom"></div>
+        <div class="card-footer-row">
+          <div class="card-maker">만든이 개토맘</div>
+          <div class="card-from" id="finalFrom" style="margin-top:0;"></div>
+        </div>
       </div>
       <div class="btn-row" style="margin-top:14px;">
         <button type="button" class="btn btn-ghost" style="flex:1;" id="btnReplayAll">🔄 미션 다시 하기</button>
@@ -598,6 +699,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
       </div>
     </div>
   </div>
+  <footer class="site-footer">🐑 2027 HAPPY NEW YEAR · 만든이 개토맘</footer>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -636,11 +738,11 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
   };
 
   const THEME_BADGE = {
-    arcade: '🎆 2027 HAPPY NEW YEAR',
+    arcade: '🐑 2027 양의 해 · HAPPY NEW YEAR',
     sunrise: '🌅 2027 새해 복 많이 받으세요',
-    traditional: '🧧 2027 정미년(丁未年) 연하장',
-    mz: '⚡ 2027 LUCKY NEW YEAR',
-    elder: '🍵 2027 새해 인사'
+    traditional: '🧧 2027 정미년(丁未年) 양의 해',
+    mz: '🎉 2027 LUCKY NEW YEAR',
+    elder: '🍵 2027 따스한 새해 인사'
   };
 
   const GAMES = [
@@ -841,9 +943,13 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
 
   $('btnCopyLink').addEventListener('click', async () => {
     syncUI();
-    const ok = await copyText(buildShareUrl());
-    if (ok) showToast('🔗 카톡 공유 링크를 복사했어요! 대화방에 붙여넣어 보내세요');
-    else showToast('복사에 실패했어요. 브라우저 주소창의 링크를 복사해 주세요');
+    const url = buildShareUrl();
+    const box = $('shareUrlBox');
+    box.textContent = url;
+    box.classList.remove('hidden');
+    const ok = await copyText(url);
+    if (ok) showToast('🔗 카톡 공유 링크를 복사했어요! (아래 링크를 꾹 눌러 복사할 수도 있어요)');
+    else showToast('아래 생성된 링크를 꾹 눌러서 복사해 주세요!');
   });
 
   function openEdit() {
