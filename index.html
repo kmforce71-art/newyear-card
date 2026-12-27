@@ -27,15 +27,15 @@
   cardboard-dark ticket panels (#141C3D), warm gold accents (#F7C948), and festive coral (#FF5A5F).
 */
 :root {
-  --bg: #FFF5E8;
-  --surface: rgba(255, 255, 255, 0.92);
-  --surface-2: #FFF0DB;
-  --border: rgba(224, 122, 47, 0.28);
-  --text: #3A1F14;
-  --muted: #845A4A;
+  --bg: #FFFBFB;
+  --surface: rgba(255, 255, 255, 0.96);
+  --surface-2: #FFF5F7;
+  --border: rgba(225, 29, 72, 0.18);
+  --text: #2D1A1E;
+  --muted: #7F5A62;
   --gold: #F59E0B;
-  --coral: #FF5A5F;
-  --mint: #10B981;
+  --coral: #E11D48;
+  --mint: #059669;
   --radius: 18px;
 }
 
@@ -45,22 +45,41 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: linear-gradient(155deg, #FFF7EA 0%, #FFE4CA 52%, #FFD6CC 100%);
+  background: linear-gradient(155deg, #FFFFFF 0%, #FFF1F2 55%, #FFE4E6 100%);
   color: var(--text);
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: hidden;
 }
+
+.hero-banner {
+  background: linear-gradient(135deg, #F43F5E 0%, #FB7185 55%, #FDBA74 100%);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: 20px 20px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  box-shadow: 0 10px 28px rgba(225, 29, 72, 0.18);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+}
+.hero-banner-title { font-family: 'Jua', sans-serif; font-size: 1.55rem; line-height: 1.15; text-shadow: 0 2px 6px rgba(136, 19, 55, 0.22); }
+.hero-banner-sub { font-size: 0.88rem; opacity: 0.96; margin-top: 4px; font-weight: 600; }
 
 body { padding: 14px 14px calc(28px + env(safe-area-inset-bottom)); }
 .wrap { max-width: 960px; margin: 0 auto; }
 
 .topbar {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: 10px;
   margin-bottom: 14px;
-  flex-wrap: wrap;
 }
 
 .brand { display: flex; align-items: center; gap: 10px; }
@@ -86,7 +105,7 @@ body { padding: 14px 14px calc(28px + env(safe-area-inset-bottom)); }
   font-size: 0.95rem;
   cursor: pointer;
 }
-.mode-tab.active { background: var(--gold); color: #1A1400; }
+.mode-tab.active { background: #F43F5E; color: #FFFFFF; box-shadow: 0 4px 12px rgba(244, 63, 94, 0.28); }
 
 .editor-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 @media (min-width: 780px) {
@@ -171,9 +190,9 @@ textarea { min-height: 108px; resize: vertical; line-height: 1.5; }
   text-decoration: none;
 }
 .btn:active { transform: scale(0.97); }
-.btn-gold { background: #F59E0B; color: #FFFFFF; flex: 1; }
-.btn-coral { background: var(--coral); color: #FFFFFF; flex: 1; }
-.btn-mint { background: var(--mint); color: #FFFFFF; flex: 1; }
+.btn-gold { background: linear-gradient(135deg, #FB923C 0%, #F97316 100%); color: #FFFFFF; flex: 1; }
+.btn-coral { background: #E11D48; color: #FFFFFF; flex: 1; }
+.btn-mint { background: linear-gradient(135deg, #F43F5E 0%, #FB7185 100%); color: #FFFFFF; flex: 1; }
 .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid rgba(194, 65, 12, 0.22); }
 .btn-sm { min-height: 36px; padding: 6px 10px; font-size: 0.82rem; border-radius: 10px; }
 
@@ -195,6 +214,7 @@ textarea { min-height: 108px; resize: vertical; line-height: 1.5; }
 .theme-traditional { background: linear-gradient(155deg, #9E192E 0%, #630D1B 100%); color: #FFF7E6; border-color: #F7C948; }
 .theme-mz { background: linear-gradient(145deg, #FF4D79 0%, #FF8E53 100%); color: #FFFFFF; }
 .theme-elder { background: linear-gradient(160deg, #FFF9EC 0%, #FCE5B8 100%); color: #3A2209; border-color: #D97706; }
+.theme-mint { background: linear-gradient(145deg, #059669 0%, #34D399 100%); color: #FFFFFF; border-color: #A7F3D0; }
 
 .sheep-hero {
   display: flex;
@@ -464,8 +484,11 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
 <div class="wrap">
   <div class="topbar">
     <div class="brand">
-      <span style="font-size:1.6rem;">🎆</span>
-      <span class="brand-title">2027 해피뉴이어 게임 카드</span>
+      <span class="brand-title" style="display:inline-flex;align-items:center;gap:6px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#FB923C"/></linearGradient></defs><path fill="url(#hg1)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span>2027 해피뉴이어 게임 카드</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#hg1)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </span>
     </div>
     <div class="mode-tabs">
       <button class="mode-tab active" id="tabEdit" type="button">✍️ 카드 만들기</button>
@@ -474,7 +497,37 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
   </div>
 
   <!-- EDITOR VIEW -->
-  <div id="editView" class="editor-grid">
+  <div id="editView">
+    <div class="hero-banner">
+      <div>
+        <div style="font-family:'Jua',sans-serif;font-size:0.85rem;background:rgba(255,255,255,0.24);display:inline-block;padding:3px 10px;border-radius:999px;margin-bottom:6px;">🐑 2027 정미년 · 양의 해</div>
+        <div class="hero-banner-title">2027 HAPPY NEW YEAR!</div>
+        <div class="hero-banner-sub">귀여운 양과 함께 새해 인사와 미니게임 3종을 보내보세요 ✨</div>
+      </div>
+      <svg width="86" height="80" viewBox="0 0 90 84" aria-hidden="true" style="flex-shrink:0;">
+        <circle cx="16" cy="14" r="2.5" fill="#FFFBEB"/>
+        <circle cx="76" cy="16" r="3" fill="#FFFBEB"/>
+        <path d="M24 26 Q18 14 29 17" fill="none" stroke="#FDE047" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M66 26 Q72 14 61 17" fill="none" stroke="#FDE047" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="31" cy="30" r="14" fill="#FFFDF7"/>
+        <circle cx="45" cy="24" r="15" fill="#FFFDF7"/>
+        <circle cx="59" cy="30" r="14" fill="#FFFDF7"/>
+        <circle cx="24" cy="45" r="14" fill="#FFFDF7"/>
+        <circle cx="66" cy="45" r="14" fill="#FFFDF7"/>
+        <circle cx="34" cy="58" r="14" fill="#FFFDF7"/>
+        <circle cx="56" cy="58" r="14" fill="#FFFDF7"/>
+        <circle cx="45" cy="45" r="18" fill="#FFFDF7"/>
+        <ellipse cx="45" cy="46" rx="14" ry="12" fill="#FFE8D6"/>
+        <circle cx="39" cy="44" r="2.2" fill="#3A1F14"/>
+        <circle cx="51" cy="44" r="2.2" fill="#3A1F14"/>
+        <circle cx="35" cy="48" r="2.8" fill="#FF8FA3" opacity="0.75"/>
+        <circle cx="55" cy="48" r="2.8" fill="#FF8FA3" opacity="0.75"/>
+        <path d="M42 49 Q45 52 48 49" fill="none" stroke="#3A1F14" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M38 61 L45 66 L52 61" fill="#E11D48"/>
+        <circle cx="45" cy="64" r="2.5" fill="#FDE047"/>
+      </svg>
+    </div>
+    <div class="editor-grid">
     <div class="panel">
       <h2 class="panel-title">1. 카드 내용 &amp; 스타일</h2>
 
@@ -497,6 +550,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
           <button type="button" class="pick-btn" data-theme="traditional">🧧 전통 복주머니<span class="sub">금박 연하장</span></button>
           <button type="button" class="pick-btn" data-theme="mz">🎉 신년 파티<span class="sub">활기찬 핑크 오렌지</span></button>
           <button type="button" class="pick-btn" data-theme="elder">🍵 어르신 연하장<span class="sub">포근한 한지 크림</span></button>
+          <button type="button" class="pick-btn" data-theme="mint">🌿 민트 에메랄드<span class="sub">산뜻하고 싱그러운</span></button>
         </div>
       </div>
 
@@ -538,35 +592,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
       <h2 class="panel-title">2. 카드 미리보기 &amp; 보내기</h2>
       <div class="card-preview theme-arcade" id="previewCard">
         <div>
-          <div class="sheep-hero">
-            <div class="sheep-hero-text">
-              <span class="card-badge" id="prevBadge" style="margin-bottom:4px;">🐑 2027 양의 해</span>
-              <div class="sheep-year">2027</div>
-              <div class="sheep-hny">HAPPY NEW YEAR ✨</div>
-            </div>
-            <svg width="78" height="74" viewBox="0 0 90 84" aria-hidden="true">
-              <circle cx="16" cy="14" r="2.5" fill="#FFF3B0"/>
-              <circle cx="76" cy="16" r="3" fill="#FFF3B0"/>
-              <path d="M24 26 Q18 14 29 17" fill="none" stroke="#FCD34D" stroke-width="4.5" stroke-linecap="round"/>
-              <path d="M66 26 Q72 14 61 17" fill="none" stroke="#FCD34D" stroke-width="4.5" stroke-linecap="round"/>
-              <circle cx="31" cy="30" r="14" fill="#FFFDF7"/>
-              <circle cx="45" cy="24" r="15" fill="#FFFDF7"/>
-              <circle cx="59" cy="30" r="14" fill="#FFFDF7"/>
-              <circle cx="24" cy="45" r="14" fill="#FFFDF7"/>
-              <circle cx="66" cy="45" r="14" fill="#FFFDF7"/>
-              <circle cx="34" cy="58" r="14" fill="#FFFDF7"/>
-              <circle cx="56" cy="58" r="14" fill="#FFFDF7"/>
-              <circle cx="45" cy="45" r="18" fill="#FFFDF7"/>
-              <ellipse cx="45" cy="46" rx="14" ry="12" fill="#FFE8D6"/>
-              <circle cx="39" cy="44" r="2.2" fill="#3A1F14"/>
-              <circle cx="51" cy="44" r="2.2" fill="#3A1F14"/>
-              <circle cx="35" cy="48" r="2.8" fill="#FF8FA3" opacity="0.7"/>
-              <circle cx="55" cy="48" r="2.8" fill="#FF8FA3" opacity="0.7"/>
-              <path d="M42 49 Q45 52 48 49" fill="none" stroke="#3A1F14" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M38 61 L45 66 L52 61" fill="#FF5A5F"/>
-              <circle cx="45" cy="64" r="2.5" fill="#FCD34D"/>
-            </svg>
-          </div>
+          <span class="card-badge" id="prevBadge">🐑 2027 양의 해 · HAPPY NEW YEAR</span>
           <div class="card-to" id="prevTo">To. 소중한 당신에게</div>
           <div class="card-body" id="prevMsg"></div>
         </div>
@@ -586,6 +612,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
           <a class="btn btn-coral" href="prompt:2027 해피뉴이어 게임 카드 생성기에서 지금 만든 카드로 상대방 전용 선물 페이지 만들어 줘">🎁 전용 페이지 요청</a>
         </div>
       </div>
+    </div>
     </div>
   </div>
 
@@ -655,35 +682,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
       </div>
       <div class="card-preview theme-arcade" id="finalCard">
         <div>
-          <div class="sheep-hero">
-            <div class="sheep-hero-text">
-              <span class="card-badge" id="finalBadge" style="margin-bottom:4px;">🐑 2027 양의 해</span>
-              <div class="sheep-year">2027</div>
-              <div class="sheep-hny">HAPPY NEW YEAR ✨</div>
-            </div>
-            <svg width="78" height="74" viewBox="0 0 90 84" aria-hidden="true">
-              <circle cx="16" cy="14" r="2.5" fill="#FFF3B0"/>
-              <circle cx="76" cy="16" r="3" fill="#FFF3B0"/>
-              <path d="M24 26 Q18 14 29 17" fill="none" stroke="#FCD34D" stroke-width="4.5" stroke-linecap="round"/>
-              <path d="M66 26 Q72 14 61 17" fill="none" stroke="#FCD34D" stroke-width="4.5" stroke-linecap="round"/>
-              <circle cx="31" cy="30" r="14" fill="#FFFDF7"/>
-              <circle cx="45" cy="24" r="15" fill="#FFFDF7"/>
-              <circle cx="59" cy="30" r="14" fill="#FFFDF7"/>
-              <circle cx="24" cy="45" r="14" fill="#FFFDF7"/>
-              <circle cx="66" cy="45" r="14" fill="#FFFDF7"/>
-              <circle cx="34" cy="58" r="14" fill="#FFFDF7"/>
-              <circle cx="56" cy="58" r="14" fill="#FFFDF7"/>
-              <circle cx="45" cy="45" r="18" fill="#FFFDF7"/>
-              <ellipse cx="45" cy="46" rx="14" ry="12" fill="#FFE8D6"/>
-              <circle cx="39" cy="44" r="2.2" fill="#3A1F14"/>
-              <circle cx="51" cy="44" r="2.2" fill="#3A1F14"/>
-              <circle cx="35" cy="48" r="2.8" fill="#FF8FA3" opacity="0.7"/>
-              <circle cx="55" cy="48" r="2.8" fill="#FF8FA3" opacity="0.7"/>
-              <path d="M42 49 Q45 52 48 49" fill="none" stroke="#3A1F14" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M38 61 L45 66 L52 61" fill="#FF5A5F"/>
-              <circle cx="45" cy="64" r="2.5" fill="#FCD34D"/>
-            </svg>
-          </div>
+          <span class="card-badge" id="finalBadge">🐑 2027 양의 해 · HAPPY NEW YEAR</span>
           <div class="card-to" id="finalTo"></div>
           <div class="card-body" id="finalMsg"></div>
         </div>
@@ -699,7 +698,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
       </div>
     </div>
   </div>
-  <footer class="site-footer">🐑 2027 HAPPY NEW YEAR · 만든이 개토맘</footer>
+  <footer class="site-footer">만든이 개토맘</footer>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -734,6 +733,10 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
     elder: [
       '올 한 해도 늘 건강하시고 웃음꽃 가득한 나날 보내시기를 두 손 모아 기원합니다. 새해 복 많이 받으세요 🍵',
       '추운 겨울 지나 따뜻한 봄이 오듯, 2027년에도 편안하고 좋은 일만 가득하시길 바랍니다.'
+    ],
+    mint: [
+      '싱그러운 새해 아침처럼 2027년 매일이 산뜻하고 기분 좋은 일로 가득하길 바랄게요 🌿',
+      '푸른 잎처럼 건강하고 활기찬 한 해 보내시길 응원합니다! 해피 뉴 이어 ✨'
     ]
   };
 
@@ -742,7 +745,8 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
     sunrise: '🌅 2027 새해 복 많이 받으세요',
     traditional: '🧧 2027 정미년(丁未年) 양의 해',
     mz: '🎉 2027 LUCKY NEW YEAR',
-    elder: '🍵 2027 따스한 새해 인사'
+    elder: '🍵 2027 따스한 새해 인사',
+    mint: '🌿 2027 싱그러운 새해'
   };
 
   const GAMES = [
