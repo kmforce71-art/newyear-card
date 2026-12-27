@@ -580,9 +580,9 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
           <button type="button" class="btn btn-ghost btn-sm" id="btnPreviewMusic">🔊 미리듣기</button>
         </div>
         <div class="chip-grid" id="musicList">
-          <button type="button" class="pick-btn" data-music="seollal">🎵 설날 멜로디<span class="sub">까치까치 설날은</span></button>
-          <button type="button" class="pick-btn" data-music="party">🎉 신년 파티<span class="sub">경쾌한 비트</span></button>
-          <button type="button" class="pick-btn" data-music="orgel">🕯️ 소원 오르골<span class="sub">잔잔한 새벽</span></button>
+          <button type="button" class="pick-btn" data-music="seollal">🎉 신나는 설날 행진<span class="sub">경쾌한 설날 리듬</span></button>
+          <button type="button" class="pick-btn" data-music="party">🪩 팡팡 해피 뉴이어<span class="sub">신나는 파티 팡파르</span></button>
+          <button type="button" class="pick-btn" data-music="orgel">✨ 반짝이는 아침 햇살<span class="sub">산뜻한 종소리 왈츠</span></button>
           <button type="button" class="pick-btn" data-music="none">🔇 무음<span class="sub">조용한 카드</span></button>
         </div>
       </div>
@@ -934,10 +934,31 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
     osc.stop(ctx.currentTime + dur);
   }
 
+  // [주음, 길이(초), 화음(선택), 베이스(선택)]
   const MELODIES = {
-    seollal: [[392,0.3],[392,0.3],[440,0.3],[392,0.3],[330,0.3],[330,0.3],[294,0.6],[330,0.3],[392,0.3],[440,0.3],[523,0.3],[440,0.3],[392,0.3],[330,0.6]],
-    party: [[523,0.22],[659,0.22],[784,0.22],[1046,0.35],[784,0.22],[880,0.22],[784,0.4],[659,0.22],[784,0.22],[880,0.22],[1046,0.45]],
-    orgel: [[523,0.45],[494,0.45],[440,0.45],[392,0.65],[330,0.45],[392,0.45],[440,0.45],[523,0.7]]
+    seollal: [
+      [523,0.18,659,262],[523,0.18,659,0],[587,0.18,784,196],[523,0.18,659,0],
+      [440,0.22,523,220],[440,0.18,523,0],[392,0.34,523,196],
+      [440,0.18,523,175],[523,0.18,659,0],[587,0.18,784,196],[659,0.22,784,0],
+      [587,0.18,784,262],[523,0.18,659,0],[440,0.34,659,196],
+      [523,0.18,659,262],[587,0.18,784,0],[659,0.18,784,220],[784,0.22,1046,0],
+      [659,0.18,784,175],[587,0.18,784,0],[523,0.36,659,262]
+    ],
+    party: [
+      [523,0.15,659,262],[659,0.15,784,0],[784,0.15,1046,196],[1046,0.28,1319,0],
+      [784,0.15,1046,262],[880,0.15,1046,0],[1046,0.30,1319,196],
+      [880,0.15,1046,175],[784,0.15,1046,0],[659,0.15,784,262],[784,0.18,1046,0],
+      [880,0.15,1046,196],[988,0.15,1175,0],[1046,0.38,1319,262],
+      [1175,0.15,1397,175],[1046,0.15,1319,0],[880,0.15,1046,196],[784,0.18,1046,0],
+      [659,0.15,784,262],[784,0.15,1046,0],[1046,0.38,1319,262]
+    ],
+    orgel: [
+      [659,0.20,1046,262],[784,0.20,1319,0],[1046,0.24,1568,330],
+      [880,0.20,1319,175],[1046,0.20,1568,0],[1175,0.26,1760,220],
+      [1046,0.20,1568,196],[880,0.20,1319,0],[784,0.26,1175,247],
+      [659,0.20,1046,262],[784,0.20,1319,0],[1046,0.36,1568,262],
+      [784,0.18,1175,175],[880,0.18,1319,0],[1046,0.18,1568,196],[1319,0.36,1568,262]
+    ]
   };
 
   function stopMusic() { if (musicTimer) { clearTimeout(musicTimer); musicTimer = null; } }
@@ -948,8 +969,10 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
     let idx = 0;
     function step() {
       if (idx >= seq.length) { if (once) return; idx = 0; }
-      const [f, d] = seq[idx++];
-      playTone(f, d * 0.9, kind === 'party' ? 'triangle' : 'sine', 0.07);
+      const [f, d, harm, bass] = seq[idx++];
+      if (f) playTone(f, d * 0.92, kind === 'orgel' ? 'sine' : 'triangle', 0.065);
+      if (harm) playTone(harm, d * 0.85, 'sine', 0.032);
+      if (bass) playTone(bass, d * 1.4, 'triangle', 0.045);
       musicTimer = setTimeout(step, d * 1000);
     }
     step();
