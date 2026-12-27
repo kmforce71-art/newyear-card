@@ -597,7 +597,6 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
           <div class="card-body" id="prevMsg"></div>
         </div>
         <div class="card-footer-row">
-          <div class="card-maker">만든이 개토맘</div>
           <div class="card-from" id="prevFrom" style="margin-top:0;">From. 민혜</div>
         </div>
       </div>
@@ -688,7 +687,6 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
           <div class="card-body" id="finalMsg"></div>
         </div>
         <div class="card-footer-row">
-          <div class="card-maker">만든이 개토맘</div>
           <div class="card-from" id="finalFrom" style="margin-top:0;"></div>
         </div>
       </div>
@@ -1422,6 +1420,10 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
       }
       if (hitEdge) {
         for (const en of enemies) { en.dir = -en.dir; en.y += 8 + stage * 2; }
+        if (enemies.some(en => en.y >= h - 52)) {
+          failGame('적 우주선이 방어선까지 내려왔어요!');
+          return;
+        }
       }
 
       if (frame % fireInterval === 0 && enemies.length > 0) {
