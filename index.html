@@ -533,11 +533,11 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
       <div class="row-2 field">
         <div>
           <label for="inpTo">받는 사람</label>
-          <input type="text" id="inpTo" placeholder="예: 소중한 친구에게">
+          <input type="text" id="inpTo" autocomplete="off" placeholder="예: 소중한 친구에게">
         </div>
         <div>
           <label for="inpFrom">보내는 사람</label>
-          <input type="text" id="inpFrom" placeholder="예: 민혜">
+          <input type="text" id="inpFrom" autocomplete="off" placeholder="예: 보내는 사람 이름">
         </div>
       </div>
 
@@ -558,7 +558,8 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
           <label for="inpMsg" style="margin:0;">새해 인사말</label>
           <button type="button" class="btn btn-ghost btn-sm" id="btnQuote">🎲 추천 문구</button>
         </div>
-        <textarea id="inpMsg" placeholder="게임을 풀면 나타날 새해 인사를 적어 주세요!"></textarea>
+        <textarea id="inpMsg" autocomplete="off" placeholder="게임을 풀면 나타날 새해 인사를 적어 주세요!"></textarea>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;">이름과 편지는 자동 저장되지 않아요. 페이지를 새로 열면 빈 편지로 시작합니다.</div>
       </div>
 
       <div class="field">
@@ -596,7 +597,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
           <div class="card-body" id="prevMsg"></div>
         </div>
         <div class="card-footer-row">
-          <div class="card-from" id="prevFrom" style="margin-top:0;">From. 민혜</div>
+          <div class="card-from" id="prevFrom" style="margin-top:0;">From. 보내는 사람</div>
         </div>
       </div>
 
@@ -604,7 +605,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
         <button type="button" class="btn btn-mint" id="btnCopyLink">🔗 카톡 공유 링크 만들기 · 복사</button>
         <button type="button" class="btn btn-ghost" id="btnCopyMeLink">🖼️ 내 사진 미리보기 링크 복사</button>
         <div id="shareUrlBox" class="hidden" style="background:rgba(0,0,0,0.35);border:1px solid var(--mint);border-radius:10px;padding:10px;font-size:0.78rem;color:#fff;word-break:break-all;user-select:all;-webkit-user-select:all;cursor:text;"></div>
-        <div style="font-size:0.78rem;color:var(--muted);text-align:center;line-height:1.45;">복사한 링크를 카톡 대화방에 붙여넣어 보내세요.<br>받는 사람은 게임 3개를 통과하면 카드를 열 수 있어요.</div>
+        <div style="font-size:0.78rem;color:var(--muted);text-align:center;line-height:1.45;">복사한 링크를 카톡 대화방에 붙여넣어 보내세요.<br>받는 사람은 게임 3개를 통과하면 카드를 열 수 있어요.<br>공유 링크나 직접 저장한 선물용 파일에는 편지 내용이 포함되니 민감한 정보는 넣지 마세요.</div>
         <button type="button" class="btn btn-gold" id="btnTestPlay">🎮 6가지 게임 로비 열어보기</button>
         <div class="btn-row">
           <button type="button" class="btn btn-ghost" style="flex:1;" id="btnExportHtml">✨ 선물용 파일(.html) 저장</button>
@@ -734,9 +735,9 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
 <script>
 (function() {
   const DEFAULTS = {
-    to: '소중한 당신에게',
-    from: '민혜',
-    message: '2026년 한 해 동안 정말 수고 많으셨어요!\n다가오는 2027년 새해에는 웃을 일이 복주머니처럼 가득 차고, 바라는 소망 모두 반짝반짝 이루어지길 응원할게요.\n새해 복 많이 받으세요! 🎆',
+    to: '',
+    from: '',
+    message: '',
     theme: 'arcade',
     music: 'seollal'
   };
@@ -786,18 +787,25 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
     { id: 'bomb', icon: '💣', name: '폭탄 피하기', sub: '500점 · 폭탄 -10점', target: 500, unit: '점', desc: '60초 안에 폭탄(💣 -10점)을 피하고 별(⭐ +30점)을 모아 500점을 달성하세요!' }
   ];
 
+  // Store only visual/audio preferences. Remove personal drafts saved by older versions.
+  const PERSISTED_PREFERENCES = new Set(['theme', 'music']);
+  for (const key of ['to', 'from', 'message']) {
+    try { localStorage.removeItem('nycard:' + key); } catch (e) {}
+  }
   function readState(key, fallback) {
+    if (!PERSISTED_PREFERENCES.has(key)) return fallback;
     try { const v = localStorage.getItem('nycard:' + key); return v !== null ? v : fallback; }
     catch (e) { return fallback; }
   }
   function saveState(key, val) {
+    if (!PERSISTED_PREFERENCES.has(key)) return;
     try { localStorage.setItem('nycard:' + key, val); } catch (e) {}
   }
 
   let state = {
-    to: readState('to', DEFAULTS.to),
-    from: readState('from', DEFAULTS.from),
-    message: readState('message', DEFAULTS.message),
+    to: DEFAULTS.to,
+    from: DEFAULTS.from,
+    message: DEFAULTS.message,
     theme: readState('theme', DEFAULTS.theme),
     music: readState('music', DEFAULTS.music)
   };
@@ -1025,15 +1033,22 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
     $('prevFrom').textContent = 'From. ' + (state.from.trim() || '보내는 사람');
   }
 
-  $('inpTo').addEventListener('input', e => { state.to = e.target.value; saveState('to', state.to); syncUI(); });
-  $('inpFrom').addEventListener('input', e => { state.from = e.target.value; saveState('from', state.from); syncUI(); });
-  $('inpMsg').addEventListener('input', e => { state.message = e.target.value; saveState('message', state.message); syncUI(); });
+  function clearShareLink() {
+    const box = $('shareUrlBox');
+    box.textContent = '';
+    box.classList.add('hidden');
+  }
+
+  $('inpTo').addEventListener('input', e => { state.to = e.target.value; clearShareLink(); syncUI(); });
+  $('inpFrom').addEventListener('input', e => { state.from = e.target.value; clearShareLink(); syncUI(); });
+  $('inpMsg').addEventListener('input', e => { state.message = e.target.value; clearShareLink(); syncUI(); });
 
   $('themeList').addEventListener('click', e => {
     const btn = e.target.closest('[data-theme]');
     if (!btn) return;
     state.theme = btn.dataset.theme;
     saveState('theme', state.theme);
+    clearShareLink();
     syncUI();
   });
 
@@ -1042,6 +1057,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
     if (!btn) return;
     state.music = btn.dataset.music;
     saveState('music', state.music);
+    clearShareLink();
     syncUI();
     stopMusic();
   });
@@ -1049,7 +1065,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
   $('btnQuote').addEventListener('click', () => {
     const list = QUOTES[state.theme] || QUOTES.arcade;
     state.message = list[Math.floor(Math.random() * list.length)];
-    saveState('message', state.message);
+    clearShareLink();
     syncUI();
     showToast('추천 새해 문구를 넣었어요!');
   });
