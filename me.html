@@ -1326,7 +1326,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
     let lives = 3;
 
     let bx = w / 2, by = h - 70;
-    let vx = 2.2 * (Math.random() > 0.5 ? 1 : -1), vy = -2.8;
+    let vx = 2.5 * (Math.random() > 0.5 ? 1 : -1), vy = -3.2;
     const br = 8;
 
     const rows = 5, cols = 7, gap = 6;
@@ -1373,7 +1373,7 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
       const padY = h - 36;
       if (vy > 0 && by + br >= padY && by - br <= padY + padH && bx >= padX - 4 && bx <= padX + padW + 4) {
         const hit = (bx - (padX + padW / 2)) / (padW / 2);
-        vx = hit * 3.4;
+        vx = hit * 3.9;
         vy = -Math.abs(vy);
         playTone(440, 0.06, 'triangle', 0.06);
       }
@@ -1384,8 +1384,8 @@ canvas#gameCanvas { width: 100%; height: 100%; display: block; }
         if (lives <= 0) { failGame('공을 3번 놓쳤어요! 다시 도전해 보세요.'); return; }
         bx = padX + padW / 2;
         by = padY - 16;
-        vx = 2.2 * (Math.random() > 0.5 ? 1 : -1);
-        vy = -2.8;
+        vx = 2.5 * (Math.random() > 0.5 ? 1 : -1);
+        vy = -3.2;
         updateHud(score, `❤️ ${lives}`);
       }
 
